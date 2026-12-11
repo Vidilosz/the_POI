@@ -11,3 +11,35 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model Town{
+  id Int @id @default(autoincrement())
+  name String
+  pois Poi[]
+  population Int
+  area Decimal
+}
+
+model Poi{
+  id Int @id @default(autoincrement())
+  name String
+  typeId Int 
+  type PoiType @relation(fields: [typeId], references: [id])
+  townId Int
+  town Town @relation(fields: [townId], references: [id])
+  latitude Decimal
+  longitude Decimal
+  favv User[]
+}
+
+model PoiType{
+  id Int @id @default(autoincrement())
+  type String
+  pois Poi[]
+}
+
+model User{
+  id Int @id @default(autoincrement())
+  name String
+  fav Poi[]
+}
