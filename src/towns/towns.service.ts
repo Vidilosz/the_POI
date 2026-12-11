@@ -9,22 +9,36 @@ export class TownsService {
   }
 
   create(createTownDto: CreateTownDto) {
-    return 'This action adds a new town';
+    return this.db.town.create({data:createTownDto})
   }
 
   findAll() {
-    return `This action returns all towns`;
+    return this.db.town.findMany()
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} town`;
+    return this.db.town.findUniqueOrThrow({
+      where:{id},
+      include:{
+        pois:{
+          include:{
+            type:true
+          }
+        }
+      }
+    })
   }
 
   update(id: number, updateTownDto: UpdateTownDto) {
-    return `This action updates a #${id} town`;
+    return this.db.town.update({
+      data:updateTownDto,
+      where:{id}
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} town`;
+    return this.db.town.delete({
+      where:{id}
+    })
   }
 }

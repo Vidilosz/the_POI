@@ -9,22 +9,36 @@ export class PoisService {
   }
 
   create(createPoisDto: CreatePoisDto) {
-    return 'This action adds a new pois';
+    return this.db.poi.create({data:createPoisDto})
   }
 
   findAll() {
-    return `This action returns all pois`;
+    return this.db.poi.findMany({
+      include:{
+        type:true
+      }
+    })
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} pois`;
+    return this.db.poi.findUniqueOrThrow({
+      where:{id},
+      include:{
+        type:true
+      }
+    })
   }
 
   update(id: number, updatePoisDto: UpdatePoisDto) {
-    return `This action updates a #${id} pois`;
+    return this.db.poi.update({
+      data:updatePoisDto,
+      where:{id}
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} pois`;
+    return this.db.poi.delete({
+      where:{id}
+    })
   }
 }

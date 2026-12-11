@@ -8,22 +8,27 @@ export class PoitypesService {
   constructor(private readonly db:PrismaService) {
   }
   create(createPoitypeDto: CreatePoitypeDto) {
-    return 'This action adds a new poitype';
+    return this.db.poiType.create({data:createPoitypeDto})
   }
 
   findAll() {
-    return `This action returns all poitypes`;
+    return this.db.poiType.findMany()
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} poitype`;
+    return this.db.poiType.findUniqueOrThrow({where:{id}})
   }
 
   update(id: number, updatePoitypeDto: UpdatePoitypeDto) {
-    return `This action updates a #${id} poitype`;
+    return this.db.poiType.update({
+      data:updatePoitypeDto,
+      where:{id}
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} poitype`;
+    return this.db.poiType.delete({
+      where:{id}
+    })
   }
 }
